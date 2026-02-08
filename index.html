@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مفاجأة خاصة ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+        body, html { width: 100%; height: 100%; background-color: #000; overflow: hidden; font-family: sans-serif; }
+
+        /* طبقة الصورة الخلفية لضمان ظهور 62733.png */
+        #bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        #bg-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        #intro-screen { position: relative; z-index: 10; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px; border-radius: 25px;
+            text-align: center; width: 85%; max-width: 350px;
+            backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h2 { color: #fff; font-size: 18px; margin-bottom: 10px; line-height: 1.5; }
+        p.hint { color: #ffccd5; font-size: 14px; margin-bottom: 20px; font-style: italic; }
+
+        /* حجم ثابت للأزرار لضمان عدم التضخم */
+        .btn {
+            width: 190px !important; height: 55px !important;
+            font-size: 17px; font-weight: bold; border-radius: 50px;
+            border: none; cursor: pointer; display: flex;
+            justify-content: center; align-items: center; margin: 10px auto;
+        }
+
+        #open-btn { background: #ff4d6d; color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        
+        /* الزر الأبيض الهارب */
+        #no-btn { 
+            background: white; color: #333; position: absolute; 
+            bottom: 100px; transition: all 0.1s ease; z-index: 20;
+            white-space: nowrap;
+        }
+
+        /* واجهة الفيديو والكلمات الجميلة */
+        #video-stage { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 100; flex-direction: column; justify-content: center; align-items: center; }
+        video { width: 100%; max-height: 65vh; border-radius: 15px; }
+        
+        /* تصميم الكلمات العربية الأجمل تحت الفيديو */
+        #lyrics { 
+            color: #ff4d6d; text-align: center; padding: 25px; 
+            font-size: 21px; font-weight: bold; min-height: 110px;
+            text-shadow: 0 2px 10px rgba(255, 77, 109, 0.4);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container">
+        <img src="62733.png" alt="background">
+    </div>
+
+    <div id="intro-screen">
+        <div class="content-box">
+            <h2 id="msg">انظري ماذا أحضر لكِ الدبدوب.. ❤️</h2>
+            <p class="hint" id="sub-msg">هناك سر ينتظركِ بالداخل، اضغطي لفتحه ✨</p>
+            <button id="open-btn" class="btn" onclick="startSurprise()">✨ افتح الهدية</button>
+        </div>
+        
+        <button id="no-btn" class="btn" onmouseover="move()" onclick="move()">لا تفتح الهدية</button>
+    </div>
+
+    <div id="video-stage">
+        <video id="vid" playsinline><source src="62682.mp4" type="video/mp4"></video>
+        <div id="lyrics"></div>
+    </div>
+
+    <script>
+        function move() {
+            const btn = document.getElementById('no-btn');
+            const msg = document.getElementById('msg');
+            const sub = document.getElementById('sub-msg');
+            
+            // حساب المسافات ليبقى الزر داخل الشاشة
+            const m = 40;
+            const maxX = window.innerWidth - btn.offsetWidth - m;
+            const maxY = window.innerHeight - btn.offsetHeight - m;
+
+            const randomX = Math.max(m, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(m, Math.floor(Math.random() * maxY));
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            
+            // تغيير النصوص عند الهروب
+            msg.innerText = "لا يمكنكِ الرفض! 😉";
+            sub.innerText = "الدبدوب يصر على أن تفتحي هديتكِ الآن ❤️";
+        }
+
+        function startSurprise() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('bg-container').style.display = 'none';
+            document.getElementById('video-stage').style.display = 'flex';
+            
+            const v = document.getElementById('vid');
+            const l = document.getElementById('lyrics');
+            v.play();
+
+            // الكلمات "الأجمل" التي تظهر تحت الفيديو
+            const lines = [
+                { s: 0, e: 6, t: "بدأت الحكاية بوجودكِ في عالمي.. ❤️" },
+                { s: 7, e: 14, t: "أنتِ أجمل صدفة غيرت مجرى أيامي ✨" },
+                { s: 15, e: 22, t: "كل ثانية معكِ هي هدية من القدر" },
+                { s: 23, e: 30, t: "أحبكِ جداً، وأتمنى لكِ يوماً مليئاً بالحب 🌹" },
+                { s: 31, e: 45, t: "شكراً لأنكِ أنتِ.. دائماً وأبداً ❤️" }
+            ];
+
+            v.ontimeupdate = () => {
+                const current = lines.find(x => v.currentTime >= x.s && v.currentTime <= x.e);
+                l.innerText = current ? current.t : "";
+            };
+        }
+    </script>
+</body>
+</html>
